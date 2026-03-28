@@ -12,13 +12,13 @@ public class WordGuesser {
     private int round;
     private String solution;
 
-    public WordGuesser(String solution){
+    public WordGuesser(String solution) {
         this.solution = solution;
         this.round = 1;
         this.playingField = new String[5][5];
 
         //empty space
-        for (int i = 0; i<5; i++) {
+        for (int i = 0; i < 5; i++) {
             for (int j = 0; j < 5; j++) {
                 playingField[i][j] = " ";
             }
@@ -51,16 +51,16 @@ public class WordGuesser {
             throw new InvalidGuessException("Invalid Guess!");
         }
 
-        int row = this.round-1;
+        int row = this.round - 1;
 
-        for (int i=0; i<5; i++) {
-            char c= guess.charAt(i);
+        for (int i = 0; i < 5; i++) {
+            char c = guess.charAt(i);
             if (c == solution.charAt(i)) {
-                playingField[row][i] = "'"+c+"'";
-            } else if (solution.indexOf(c) != -1){
-                playingField[row][i] = "*"+c+"*";
+                playingField[row][i] = "'" + c + "'";
+            } else if (solution.indexOf(c) != -1) {
+                playingField[row][i] = "*" + c + "*";
             } else {
-                playingField[row][i] = "{"+c+"}";
+                playingField[row][i] = "{" + c + "}";
             }
 
         }
@@ -70,11 +70,11 @@ public class WordGuesser {
         return guess.equals(solution);
 
     }
-    public void printField(){
+    public void printField() {
         for (int i = 0; i < 5; i++) {
             for (int j = 0; j < 5; j++) {
                 System.out.print(playingField[i][j]);
-                if (j<4) {
+                if (j < 4) {
                     System.out.print(" | ");
                 }
             }

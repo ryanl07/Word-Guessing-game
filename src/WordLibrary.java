@@ -33,7 +33,7 @@ public class WordLibrary {
         this.fileName = fileName;
 
         int counter = 0;
-        try(FileReader fr = new FileReader(fileName)) {
+        try (FileReader fr = new FileReader(fileName)) {
             BufferedReader br = new BufferedReader(fr);
             seedString = br.readLine();
 
@@ -51,7 +51,7 @@ public class WordLibrary {
         this.library = new String[counter];
 
         counter = 0;
-        try(FileReader fr = new FileReader(fileName)) {
+        try (FileReader fr = new FileReader(fileName)) {
             BufferedReader br = new BufferedReader(fr);
             br.readLine();
             while ((line = br.readLine()) != null) {
@@ -59,7 +59,7 @@ public class WordLibrary {
                 counter++;
             }
 
-        } catch(IOException e) {
+        } catch (IOException e) {
             e.printStackTrace();
         }
 
@@ -82,7 +82,7 @@ public class WordLibrary {
         }
     }
     
-    public void processLibrary(){
+    public void processLibrary() {
         String[] temp = new String[this.library.length];
         int counter = 0;
 
