@@ -4,6 +4,8 @@ out/
 !**/src/test/**/out/
 .kotlin
 
+RunLocalTest.java
+
 ### Eclipse ###
 .apt_generated
 .classpath

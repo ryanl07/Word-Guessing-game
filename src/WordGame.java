@@ -39,7 +39,7 @@ public class WordGame {
                 while ((line = br.readLine()) != null) {
                     oldContent.append(line).append("\n");
                 }
-            } catch (IOException e) {
+            } catch (IOException | NumberFormatException e) {
                 e.printStackTrace();
             }
         }
@@ -78,7 +78,7 @@ public class WordGame {
         while (true) {
             System.out.println(welcome);
             System.out.println(yesNo);
-            String menuChoice = scanner.nextLine();
+            String menuChoice = scanner.nextLine().trim();
 
             if (menuChoice.equals("1")) {
                 String solution = wordLibrary.chooseWord();
@@ -95,34 +95,31 @@ public class WordGame {
 
                     try {
                         solved = guesser.checkGuess(guess);
-                        // Store the guess in our log tracker
                         allGuesses[guessCount] = guess;
                         guessCount++;
 
                         if (solved) {
-                            guesser.printField();
                             System.out.println(winner);
+                            guesser.printField();
                         } else {
-                            System.out.println(incorrect);
                             if (guesser.getRound() <= 5) {
+                                System.out.println(incorrect);
                                 System.out.println(keepPlaying);
                                 System.out.println(yesNo);
-                                if (scanner.nextLine().equals("2")) {
-                                    break; // User chose to stop guessing
+                                if (scanner.nextLine().trim().equals("2")) {
+                                    break; // User quit mid-game
                                 }
+                            } else {
+                                System.out.println(outOfGuesses);
+                                System.out.println(solutionLabel + guesser.getSolution());
+                                guesser.printField();
                             }
                         }
                     } catch (InvalidGuessException e) {
                         System.out.println(e.getMessage());
                     }
                 }
-
-                // Handle loss state
-                if (!solved && guesser.getRound() > 5) {
-                    System.out.println(outOfGuesses);
-                    System.out.println(solutionLabel + guesser.getSolution());
-                }
-
+                //update game log
                 String[] finalGuesses = new String[guessCount];
                 System.arraycopy(allGuesses, 0, finalGuesses, 0, guessCount);
                 updateGameLog(solution, finalGuesses, solved);
